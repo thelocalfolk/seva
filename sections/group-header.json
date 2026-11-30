@@ -29,6 +29,7 @@
         },
         "text_6xa4gF": {
           "type": "text",
+          "disabled": true,
           "settings": {
             "text": "<p>30% off sitewide. Ends Monday</p>",
             "target_url_enabled": false,
