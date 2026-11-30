@@ -88,7 +88,6 @@
       "block_order": [
         "slide_image_1"
       ],
-      "disabled": true,
       "custom_css": [],
       "name": "Slideshow (Nested)",
       "settings": {
@@ -222,6 +221,7 @@
         "slide_video_LdnCqt",
         "slide_video_qU9798"
       ],
+      "disabled": true,
       "custom_css": [],
       "name": "Slideshow (Nested)",
       "settings": {
@@ -370,6 +370,7 @@
         "heading_bAXMJU",
         "buttons_ANgaki"
       ],
+      "disabled": true,
       "name": "Countdown timer",
       "settings": {
         "end_date": "2026-11-31",
