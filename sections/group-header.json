@@ -14,6 +14,18 @@
     "announcement": {
       "type": "announcement",
       "blocks": {
+        "text_TygkTY": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Christmas delivery: order by 14 Dec, or 18 Dec with express. Australia only.</p>",
+            "target_url_enabled": false,
+            "target_url": "",
+            "target_referrer_enabled": false,
+            "target_referrer": "",
+            "target_device_enabled": false,
+            "target_device": "mobile"
+          }
+        },
         "text_UpPGt3": {
           "type": "text",
           "settings": {
@@ -66,6 +78,7 @@
         }
       },
       "block_order": [
+        "text_TygkTY",
         "text_UpPGt3",
         "text_ACFPy8",
         "text_6xa4gF",
