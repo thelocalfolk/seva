@@ -17,7 +17,7 @@
         "text_UpPGt3": {
           "type": "text",
           "settings": {
-            "text": "<p>Free Shipping Over $150. Order by 14 Dec (standard) or 18 Dec (express) for Christmas delivery. Australia only.<br/></p>",
+            "text": "<p>Free Shipping Over $150</p>",
             "target_url_enabled": false,
             "target_url": "",
             "target_referrer_enabled": false,
