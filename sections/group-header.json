@@ -14,6 +14,18 @@
     "announcement": {
       "type": "announcement",
       "blocks": {
+        "text_UpPGt3": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Free Shipping Over $150. Order by 14 Dec (standard) or 18 Dec (express) for Christmas delivery. Australia only.<br/></p>",
+            "target_url_enabled": false,
+            "target_url": "",
+            "target_referrer_enabled": false,
+            "target_referrer": "",
+            "target_device_enabled": false,
+            "target_device": "mobile"
+          }
+        },
         "text_ACFPy8": {
           "type": "text",
           "settings": {
@@ -39,18 +51,6 @@
             "target_device": "mobile"
           }
         },
-        "text_UpPGt3": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Free Shipping Over $150&nbsp;</p>",
-            "target_url_enabled": false,
-            "target_url": "",
-            "target_referrer_enabled": false,
-            "target_referrer": "",
-            "target_device_enabled": false,
-            "target_device": "mobile"
-          }
-        },
         "text_WGqpQA": {
           "type": "text",
           "disabled": true,
@@ -66,9 +66,9 @@
         }
       },
       "block_order": [
+        "text_UpPGt3",
         "text_ACFPy8",
         "text_6xa4gF",
-        "text_UpPGt3",
         "text_WGqpQA"
       ],
       "settings": {
