@@ -141,6 +141,18 @@
             "padding_bottom": 16
           }
         },
+        "text_8kf7n9": {
+          "type": "text",
+          "settings": {
+            "title": "",
+            "heading_font_size": "body-medium",
+            "text": "<p>Order by 14 December for Christmas delivery. Express by 18 December. Australia only.</p>",
+            "text_font_size": "body-medium",
+            "text_alignment": "text-center",
+            "layout": "left",
+            "padding_bottom": 12
+          }
+        },
         "acc_impact": {
           "type": "accordion",
           "settings": {
@@ -248,6 +260,7 @@
         "afterpay",
         "sub_note",
         "divider_1",
+        "text_8kf7n9",
         "acc_impact",
         "acc_howto",
         "acc_formula",
