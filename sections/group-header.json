@@ -87,7 +87,7 @@
       "settings": {
         "show_border": false,
         "layout": "slider",
-        "slider_speed": 5,
+        "slider_speed": 8,
         "text_alignment": "center",
         "show_arrows": false,
         "marquee_speed": 100,
