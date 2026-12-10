@@ -404,8 +404,8 @@
         "left_title": "Rooted in tradition",
         "right_title": "Refined for now",
         "anchor": "lp-refined",
-        "bg": "#322622",
-        "text": "#f5f2ec",
+        "bg": "#182e21",
+        "text": "#f0eae3",
         "padding_top": 96,
         "padding_bottom": 96
       }
@@ -560,7 +560,7 @@
       "type": "lp-signup",
       "settings": {
         "heading": "Take 15% off your first ritual.",
-        "text": "#211f20",
+        "text": "#182e21",
         "placeholder": "Your email",
         "button": "Get 15% off",
         "tags": "newsletter, lp-hair-oil",
@@ -573,7 +573,7 @@
         "shop_label": "Shop the oil",
         "shop_link": "#lp-buy",
         "anchor": "lp-signup",
-        "bg": "#d2b298",
+        "bg": "#e6cfca",
         "padding_top": 80,
         "padding_bottom": 80,
         "body": "<p>Join the SEVA list for your welcome code, plus slow-beauty rituals in your inbox.</p>"
