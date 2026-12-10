@@ -1,0 +1,82 @@
+{{ 'seva-lp.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'seva-lp.js' | asset_url }}" defer="defer"></script>
+{%- assign anchor = section.settings.anchor | default: section.id -%}
+{%- liquid
+  assign img = section.settings.image
+  assign img_alt = img.alt | escape
+-%}
+<section id="{{ anchor }}" class="slp slp-story slp-story--{{ section.settings.image_position }}{% if section.settings.hide_image_mobile %} slp-story--hide-m{% endif %}" style="--slp-bg: {{ section.settings.bg }}; --slp-text: {{ section.settings.text }}; --slp-pt: {{ section.settings.padding_top }}px; --slp-pb: {{ section.settings.padding_bottom }}px;">
+  <div class="wrapper slp-story__grid">
+    <div class="slp-story__media slp-media" style="--slp-ratio: {{ section.settings.ratio }};">
+      {%- if img != blank -%}
+        {{- img | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '400, 700, 1000, 1400', sizes: '(min-width: 750px) 50vw, 100vw', alt: img_alt -}}
+      {%- else -%}
+        {{- 'lifestyle-1' | placeholder_svg_tag -}}
+      {%- endif -%}
+    </div>
+    <div class="slp-story__content">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign i0 = forloop.index0
+          assign prev_type = ''
+          if i0 > 0
+            assign iprev = i0 | minus: 1
+            assign prev_type = section.blocks[iprev].type
+          endif
+          assign inext = i0 | plus: 1
+          assign next_type = section.blocks[inext].type
+        -%}
+        {%- case block.type -%}
+          {%- when 'heading' -%}
+            <h2 class="{{ block.settings.size }}" {{ block.shopify_attributes }}>{{ block.settings.heading }}</h2>
+          {%- when 'text' -%}
+            <div class="slp-rte" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+          {%- when 'point' -%}
+            {%- if prev_type != 'point' -%}<ul class="slp-points{% if block.settings.label == blank %} slp-points--dash{% endif %}">{%- endif -%}
+            <li {{ block.shopify_attributes }}>{%- if block.settings.label != blank -%}<strong>{{ block.settings.label }}</strong>{%- endif -%}<span>{{ block.settings.text }}</span></li>
+            {%- if next_type != 'point' -%}</ul>{%- endif -%}
+          {%- when 'button' -%}
+            <div {{ block.shopify_attributes }}><a class="btn btn--large btn--{{ block.settings.style }} btn--black" href="{{ block.settings.link }}"{% if block.settings.select != 'none' and block.settings.select != blank %} data-slp-select="{{ block.settings.select }}"{% endif %}><span>{{ block.settings.label }}</span></a></div>
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "SEVA LP – Image + text",
+  "tag": "div",
+  "class": "slp-section",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "select", "id": "image_position", "label": "Image position (desktop)", "default": "left", "options": [ { "value": "left", "label": "Left" }, { "value": "right", "label": "Right" } ] },
+    { "type": "select", "id": "ratio", "label": "Image shape", "default": "4/5", "options": [ { "value": "4/5", "label": "Portrait" }, { "value": "1/1", "label": "Square" }, { "value": "5/4", "label": "Landscape" } ] },
+    { "type": "checkbox", "id": "hide_image_mobile", "label": "Hide image on mobile", "default": false },
+    { "type": "text", "id": "anchor", "label": "Section ID", "info": "Used for links such as #lp-faq" },
+    { "type": "header", "content": "Colours and spacing" },
+    { "type": "color", "id": "bg", "label": "Background", "default": "#f5f5f5" },
+    { "type": "color", "id": "text", "label": "Text", "default": "#182e21" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 140, "step": 4, "unit": "px", "default": 80 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 140, "step": 4, "unit": "px", "default": 80 }
+  ],
+  "blocks": [
+    { "type": "heading", "name": "Heading", "settings": [
+      { "type": "textarea", "id": "heading", "label": "Heading", "default": "Heading" },
+      { "type": "select", "id": "size", "label": "Size", "default": "heading-large", "options": [ { "value": "heading-large", "label": "Large" }, { "value": "heading-medium", "label": "Medium" } ] }
+    ] },
+    { "type": "text", "name": "Text", "settings": [ { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Text</p>" } ] },
+    { "type": "point", "name": "List point", "settings": [
+      { "type": "text", "id": "label", "label": "Label (optional)" },
+      { "type": "textarea", "id": "text", "label": "Text", "default": "Point" }
+    ] },
+    { "type": "button", "name": "Button", "settings": [
+      { "type": "text", "id": "label", "label": "Label", "default": "Shop now" },
+      { "type": "text", "id": "link", "label": "Link", "default": "#lp-buy", "info": "A URL, or a section ID with a hash in front, to scroll" },
+      { "type": "select", "id": "style", "label": "Style", "default": "outline", "options": [ { "value": "outline", "label": "Outline" }, { "value": "solid", "label": "Solid" } ] },
+      { "type": "select", "id": "select", "label": "When scrolling to a buy box, pre-select", "default": "none", "options": [ { "value": "none", "label": "Nothing" }, { "value": "main", "label": "Main product" }, { "value": "step", "label": "Step-up product" } ] }
+    ] }
+  ],
+  "presets": [ { "name": "SEVA LP – Image + text" } ]
+}
+{% endschema %}

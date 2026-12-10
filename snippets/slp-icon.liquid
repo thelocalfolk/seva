@@ -1,0 +1,17 @@
+{%- comment -%} SEVA landing page: renders a theme icon by name. Accepts: icon {String} {%- endcomment -%}
+{%- case icon -%}
+  {%- when 'leaf' -%}{%- render 'icon-leaf' -%}
+  {%- when 'droplet' -%}{%- render 'icon-droplet' -%}
+  {%- when 'flower' -%}{%- render 'icon-flower' -%}
+  {%- when 'heart' -%}{%- render 'icon-heart' -%}
+  {%- when 'award' -%}{%- render 'icon-award' -%}
+  {%- when 'vegan' -%}{%- render 'icon-vegan' -%}
+  {%- when 'globe' -%}{%- render 'icon-globe' -%}
+  {%- when 'check' -%}{%- render 'icon-check-circle' -%}
+  {%- when 'gift' -%}{%- render 'icon-gift' -%}
+  {%- when 'truck' -%}{%- render 'icon-truck' -%}
+  {%- when 'smile' -%}{%- render 'icon-smile' -%}
+  {%- when 'lock' -%}{%- render 'icon-lock' -%}
+  {%- when 'star' -%}{%- render 'icon-star-full' -%}
+  {%- when 'peace' -%}{%- render 'icon-peace' -%}
+{%- endcase -%}

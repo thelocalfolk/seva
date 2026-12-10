@@ -1,0 +1,772 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "lp-hero",
+      "blocks": {
+        "h": {
+          "type": "heading",
+          "settings": {
+            "heading": "Stronger, healthier-looking hair begins at the scalp.",
+            "tag": "h1",
+            "size": "heading-large"
+          }
+        },
+        "r": {
+          "type": "rating",
+          "settings": {
+            "suffix": "reviews",
+            "link_anchor": "lp-reviews"
+          }
+        },
+        "t": {
+          "type": "text",
+          "settings": {
+            "text": "<p>A lightweight Ayurvedic pre-wash oil of Bhringraj, Amla and Brahmi, massaged in once or twice a week. The ritual our mothers trusted, refined to rinse clean and smell like calm.</p>"
+          }
+        },
+        "buy": {
+          "type": "buy",
+          "settings": {
+            "legend": "Choose your ritual",
+            "label_main": "The Oil",
+            "note_main": "Hair Strengthening Oil · 50ml",
+            "badge_main": "Most loved",
+            "label_step": "The Ritual Set",
+            "note_step": "Oil + handcrafted Kansa scalp comb · $5 less than separately",
+            "badge_step": "Complete ritual",
+            "button": "Add to bag"
+          }
+        },
+        "n": {
+          "type": "note",
+          "settings": {
+            "text": "Order by 14 December for Christmas delivery. Express by 18 December. Australia only."
+          }
+        },
+        "tr1": {
+          "type": "trust",
+          "settings": {
+            "icon": "vegan",
+            "text": "100% natural & vegan"
+          }
+        },
+        "tr2": {
+          "type": "trust",
+          "settings": {
+            "icon": "truck",
+            "text": "Free AU shipping over $150"
+          }
+        },
+        "tr3": {
+          "type": "trust",
+          "settings": {
+            "icon": "lock",
+            "text": "Afterpay available"
+          }
+        },
+        "o": {
+          "type": "offer",
+          "settings": {
+            "text": "New to SEVA? Take 15% off your first order",
+            "link": "#lp-signup"
+          }
+        }
+      },
+      "block_order": [
+        "h",
+        "r",
+        "t",
+        "buy",
+        "n",
+        "tr1",
+        "tr2",
+        "tr3",
+        "o"
+      ],
+      "settings": {
+        "product_main": "seva-hair-strengthening-oil",
+        "product_step": "ritual-bundle",
+        "default_option": "main",
+        "return_to": "/checkout",
+        "image_position": "left",
+        "layout": "tall",
+        "mobile_ratio": "5/4",
+        "anchor": "lp-buy",
+        "show_sticky": true,
+        "sticky_title": "SEVA Hair Oil",
+        "sticky_button": "Add to bag",
+        "bg": "#f5f5f5",
+        "text": "#182e21",
+        "padding_top": 40,
+        "padding_bottom": 72
+      }
+    },
+    "problem": {
+      "type": "lp-story",
+      "blocks": {
+        "h": {
+          "type": "heading",
+          "settings": {
+            "heading": "We stopped oiling our hair. Our mothers never did.",
+            "size": "heading-large"
+          }
+        },
+        "t": {
+          "type": "text",
+          "settings": {
+            "text": "<p>For generations, wash day began with warm oil, slow hands and an hour that belonged to you. Then life sped up, and the ritual was the first thing to go.</p>"
+          }
+        },
+        "p1": {
+          "type": "point",
+          "settings": {
+            "label": "",
+            "text": "Traditional oils that feel too heavy for a working week"
+          }
+        },
+        "p2": {
+          "type": "point",
+          "settings": {
+            "label": "",
+            "text": "A strong herbal scent that lingers long after wash day"
+          }
+        },
+        "p3": {
+          "type": "point",
+          "settings": {
+            "label": "",
+            "text": "A haircare routine that's all products and no pause"
+          }
+        }
+      },
+      "block_order": [
+        "h",
+        "t",
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/Hair_Oil_Campaign_Film.png",
+        "image_position": "left",
+        "ratio": "4/5",
+        "hide_image_mobile": false,
+        "anchor": "lp-problem",
+        "bg": "#f2edec",
+        "text": "#182e21",
+        "padding_top": 88,
+        "padding_bottom": 88
+      }
+    },
+    "solution": {
+      "type": "lp-story",
+      "blocks": {
+        "h": {
+          "type": "heading",
+          "settings": {
+            "heading": "Meet SEVA Hair Strengthening Oil.",
+            "size": "heading-large"
+          }
+        },
+        "t": {
+          "type": "text",
+          "settings": {
+            "text": "<p>A lightweight pre-wash oil that brings the ritual back, without the weight. Ayurvedic botanicals care for the scalp and lengths, while lavender, bergamot, frankincense and rosemary turn wash day into a moment of calm.</p>"
+          }
+        },
+        "p1": {
+          "type": "point",
+          "settings": {
+            "label": "What it is",
+            "text": "A 50ml botanical hair oil for the scalp and lengths, used before you shampoo."
+          }
+        },
+        "p2": {
+          "type": "point",
+          "settings": {
+            "label": "How it works",
+            "text": "Massage in, leave for 20–30 minutes or overnight, then wash as usual."
+          }
+        },
+        "p3": {
+          "type": "point",
+          "settings": {
+            "label": "Who it's for",
+            "text": "Every hair type: straight, wavy, curly and coily, fine, thick or colour-treated."
+          }
+        },
+        "p4": {
+          "type": "point",
+          "settings": {
+            "label": "What to expect",
+            "text": "Softer, shinier-feeling hair is what customers notice first. Consistent weekly use is what builds stronger, healthier-looking hair."
+          }
+        },
+        "b": {
+          "type": "button",
+          "settings": {
+            "label": "Shop the oil",
+            "link": "#lp-buy",
+            "style": "outline",
+            "select": "main"
+          }
+        }
+      },
+      "block_order": [
+        "h",
+        "t",
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "b"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/hero-formulation-v2.jpg",
+        "image_position": "right",
+        "ratio": "4/5",
+        "hide_image_mobile": false,
+        "anchor": "lp-solution",
+        "bg": "#f5f5f5",
+        "text": "#182e21",
+        "padding_top": 88,
+        "padding_bottom": 88
+      }
+    },
+    "benefits": {
+      "type": "lp-cards",
+      "blocks": {
+        "c1": {
+          "type": "card",
+          "settings": {
+            "icon": "droplet",
+            "title": "Light enough to love",
+            "text": "<p>Sinks into the scalp without weighing hair down, and rinses out easily with shampoo.</p>"
+          }
+        },
+        "c2": {
+          "type": "card",
+          "settings": {
+            "icon": "flower",
+            "title": "A scent you'll look forward to",
+            "text": "<p>Lavender, bergamot, frankincense and rosemary. Pure essential oils, no synthetic fragrance.</p>"
+          }
+        },
+        "c3": {
+          "type": "card",
+          "settings": {
+            "icon": "leaf",
+            "title": "Scalp-first nourishment",
+            "text": "<p>Bhringraj, Amla and Brahmi with coconut, sweet almond, argan and castor oils and vitamin E. Care that starts at the roots.</p>"
+          }
+        },
+        "c4": {
+          "type": "card",
+          "settings": {
+            "icon": "heart",
+            "title": "Twenty minutes that are yours",
+            "text": "<p>Slow massage, warm scent, no screen. Hair oiling as it was always meant to be: a pause.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ],
+      "settings": {
+        "heading": "Why it earns a place in your week",
+        "intro": "",
+        "columns": "4",
+        "mobile": "stack",
+        "style": "filled",
+        "card_color": "#fcfbf9",
+        "foot": "<p>100% natural & vegan · Free from silicones, sulfates, parabens, mineral oil and synthetic fragrance</p>",
+        "anchor": "lp-benefits",
+        "bg": "#f2edec",
+        "text": "#182e21",
+        "padding_top": 88,
+        "padding_bottom": 88
+      }
+    },
+    "ingredients": {
+      "type": "lp-cards",
+      "blocks": {
+        "i1": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Bhringraj-v2.jpg",
+            "icon": "none",
+            "title": "Bhringraj",
+            "text": "<p>The cornerstone of Ayurvedic hair oils, used for generations in scalp care.</p>"
+          }
+        },
+        "i2": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Amla-v2.jpg",
+            "icon": "none",
+            "title": "Amla",
+            "text": "<p>Indian gooseberry, naturally rich in vitamin C and traditionally used for strong, glossy hair.</p>"
+          }
+        },
+        "i3": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Brahmi_Smaller_Size-v2.jpg",
+            "icon": "none",
+            "title": "Brahmi",
+            "text": "<p>A calming Ayurvedic herb, traditionally massaged into the scalp.</p>"
+          }
+        },
+        "i4": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/AdobeStock_671786250-v2.jpg",
+            "icon": "none",
+            "title": "Coconut Oil",
+            "text": "<p>A nourishing base oil that softens and conditions the lengths.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "i1",
+        "i2",
+        "i3",
+        "i4"
+      ],
+      "settings": {
+        "heading": "Botanicals with a long memory",
+        "intro": "<p>The hero ingredients of traditional Indian hair oiling, refined for a modern routine.</p>",
+        "columns": "4",
+        "mobile": "scroll",
+        "style": "plain",
+        "card_color": "#f2edec",
+        "foot": "",
+        "anchor": "lp-ingredients",
+        "bg": "#f5f5f5",
+        "text": "#182e21",
+        "padding_top": 88,
+        "padding_bottom": 88
+      }
+    },
+    "compare": {
+      "type": "lp-compare",
+      "blocks": {
+        "r1": {
+          "type": "row",
+          "settings": {
+            "left": "Bhringraj, Amla and Brahmi, the botanicals of traditional Indian hair oils",
+            "right": "A lightweight blend that rinses out easily with shampoo"
+          }
+        },
+        "r2": {
+          "type": "row",
+          "settings": {
+            "left": "Slow scalp massage before washing",
+            "right": "Pure essential oils for a calming scent, not a lingering one"
+          }
+        },
+        "r3": {
+          "type": "row",
+          "settings": {
+            "left": "A weekly ritual passed down through generations",
+            "right": "Free from silicones, sulfates, parabens and mineral oil"
+          }
+        },
+        "r4": {
+          "type": "row",
+          "settings": {
+            "left": "Made in India",
+            "right": "100% natural and vegan"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ],
+      "settings": {
+        "heading": "The ritual, refined.",
+        "intro": "<p>What we kept from tradition, and what we changed for the way you live now.</p>",
+        "left_title": "Rooted in tradition",
+        "right_title": "Refined for now",
+        "anchor": "lp-refined",
+        "bg": "#322622",
+        "text": "#f5f2ec",
+        "padding_top": 96,
+        "padding_bottom": 96
+      }
+    },
+    "reviews": {
+      "type": "lp-reviews",
+      "blocks": {
+        "v1": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/HOWM_1_.mp4",
+            "poster": "shopify://shop_images/OHWM_Ritual.png"
+          }
+        },
+        "v2": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/Bottled_Into_One.mp4",
+            "poster": "shopify://shop_images/Bottled_into_one_2.jpg"
+          }
+        },
+        "q1": {
+          "type": "quote",
+          "settings": {
+            "quote": "Such a lovely product. I've always used those thick traditional hair oils that have a very strong smell. This one is SOO much nicer!! Beautiful fragrance too, smells very calming ❤️",
+            "author": "Aileen Chand",
+            "detail": ""
+          }
+        },
+        "q2": {
+          "type": "quote",
+          "settings": {
+            "quote": "I really like this hair oil. After one use, my hair was already feeling softer and less frizzy. It also left my hair smelling nice after washing it. I look forward to the days I wash my hair because I now have this great hair oil in my routine.",
+            "author": "Helen Tra",
+            "detail": ""
+          }
+        },
+        "q3": {
+          "type": "quote",
+          "settings": {
+            "quote": "This takes me back home, when my grandma use to oil my hair, Love it, smells amazing",
+            "author": "Aparna K.",
+            "detail": ""
+          }
+        },
+        "q4": {
+          "type": "quote",
+          "settings": {
+            "quote": "It is lightweight, non-greasy, and leaves my hair looking clean, smooth, and well-managed with a natural shine.",
+            "author": "Gaja",
+            "detail": ""
+          }
+        },
+        "q5": {
+          "type": "quote",
+          "settings": {
+            "quote": "Loving this hair oil, this is my 2nd bottle already, Smells really good and my hair feels less frizzy :)",
+            "author": "Naomi",
+            "detail": ""
+          }
+        },
+        "q6": {
+          "type": "quote",
+          "settings": {
+            "quote": "I was nervous about the smell because of all the herbs but this actually smells relaxing.",
+            "author": "Jag S",
+            "detail": ""
+          }
+        }
+      },
+      "block_order": [
+        "v1",
+        "v2",
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6"
+      ],
+      "settings": {
+        "product": "seva-hair-strengthening-oil",
+        "heading": "Loved for how it feels. And how it smells.",
+        "intro": "",
+        "show_summary": true,
+        "summary_text": "average from",
+        "summary_suffix": "reviews",
+        "card_color": "#ffffff",
+        "more_label": "Read all reviews",
+        "anchor": "lp-reviews",
+        "bg": "#f5f5f5",
+        "text": "#182e21",
+        "padding_top": 96,
+        "padding_bottom": 96
+      }
+    },
+    "steps": {
+      "type": "lp-steps",
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "title": "Apply",
+            "text": "<p>Brush out your hair, then massage 2–3 pipettes into your scalp in slow, circular motions. Work any extra through the lengths.</p>"
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "title": "Pause",
+            "text": "<p>Leave it on for at least 20–30 minutes. Breathe, read, rest, or leave it overnight for a deeper treatment.</p>"
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "title": "Rinse",
+            "text": "<p>Wash with a gentle, sulfate-free shampoo. Repeat once or twice a week.</p>"
+          }
+        },
+        "tip": {
+          "type": "tip",
+          "settings": {
+            "text": "<p><strong>Make it the full ritual.</strong> Glide the handcrafted Kansa scalp comb from hairline to nape to work the oil through. Think gua sha, for your scalp.</p>",
+            "link_label": "Choose the Ritual Set",
+            "link": "#lp-buy",
+            "select": "step"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "tip"
+      ],
+      "settings": {
+        "heading": "Your weekly ritual, in three steps",
+        "intro": "<p>Once or twice a week, before you wash.</p>",
+        "image": "shopify://shop_images/make-haircare-a-ritual-product-v2.jpg",
+        "image_position": "left",
+        "hide_image_mobile": true,
+        "card_color": "#f5f5f5",
+        "anchor": "lp-how",
+        "bg": "#f2edec",
+        "text": "#182e21",
+        "padding_top": 88,
+        "padding_bottom": 88
+      }
+    },
+    "signup": {
+      "type": "lp-signup",
+      "settings": {
+        "heading": "Take 15% off your first ritual.",
+        "text": "#211f20",
+        "placeholder": "Your email",
+        "button": "Get 15% off",
+        "tags": "newsletter, lp-hair-oil",
+        "fine": "<p>One use per customer, on one-time purchases. Unsubscribe any time.</p>",
+        "success_heading": "Welcome to SEVA.",
+        "success_text": "<p>Here's 15% off your first order. Enter it at checkout.</p>",
+        "code": "WELCOME15",
+        "copy_label": "Copy",
+        "copied_label": "Copied",
+        "shop_label": "Shop the oil",
+        "shop_link": "#lp-buy",
+        "anchor": "lp-signup",
+        "bg": "#d2b298",
+        "padding_top": 80,
+        "padding_bottom": 80,
+        "body": "<p>Join the SEVA list for your welcome code, plus slow-beauty rituals in your inbox.</p>"
+      }
+    },
+    "faq": {
+      "type": "lp-faq",
+      "blocks": {
+        "f1": {
+          "type": "qa",
+          "settings": {
+            "question": "Will it leave my hair greasy?",
+            "answer": "<p>No. SEVA is a lightweight blend designed as a pre-wash treatment. It rinses out easily with shampoo, leaving hair soft and nourished, not heavy.</p>"
+          }
+        },
+        "f2": {
+          "type": "qa",
+          "settings": {
+            "question": "What does it smell like?",
+            "answer": "<p>A calming, spa-like botanical scent from pure essential oils: lavender, bergamot, frankincense and rosemary. No synthetic fragrance, and none of the heavy herbal smell of traditional oils.</p>"
+          }
+        },
+        "f3": {
+          "type": "qa",
+          "settings": {
+            "question": "Is it suitable for my hair type?",
+            "answer": "<p>Yes. SEVA suits straight, wavy, curly and coily hair, whether it's fine, thick, dry or colour-treated.</p>"
+          }
+        },
+        "f4": {
+          "type": "qa",
+          "settings": {
+            "question": "How often should I use it, and for how long?",
+            "answer": "<p>Once or twice a week, before you wash. Leave it on for at least 20–30 minutes, or overnight for a deeper treatment, then shampoo as usual. Consistency matters more than quantity.</p>"
+          }
+        },
+        "f5": {
+          "type": "qa",
+          "settings": {
+            "question": "Will it help with thinning or shedding?",
+            "answer": "<p>SEVA is a cosmetic hair oil, made with botanicals traditionally used to care for the scalp and support stronger, healthier-looking hair. Customers most often tell us their hair feels softer, shinier and less frizzy. It isn't a medical treatment, so if you're experiencing significant hair loss, we'd recommend speaking with your GP or a trichologist.</p>"
+          }
+        },
+        "f6": {
+          "type": "qa",
+          "settings": {
+            "question": "What's the difference between the Oil and the Ritual Set?",
+            "answer": "<p>The Oil is our Hair Strengthening Oil on its own. The Ritual Set pairs it with our Kansa scalp comb, handcrafted in India from copper and tin, to massage the oil in and work it through your lengths. Together they're $155, $5 less than buying them separately.</p>"
+          }
+        },
+        "f7": {
+          "type": "qa",
+          "settings": {
+            "question": "Are there any ingredients I should know about?",
+            "answer": "<p>SEVA contains coconut, sweet almond, argan and castor oils, Ayurvedic botanicals and essential oils. If you have a nut allergy or sensitive skin, check the full ingredient list and patch test before use.</p>"
+          }
+        },
+        "f8": {
+          "type": "qa",
+          "settings": {
+            "question": "How much is shipping?",
+            "answer": "<p>Standard shipping within Australia is $12.50, or free on orders over $150. Express is $20. For Christmas, order by 14 December for standard delivery or 18 December for express.</p>"
+          }
+        },
+        "f9": {
+          "type": "qa",
+          "settings": {
+            "question": "Can I subscribe?",
+            "answer": "<p>Yes. Choose Subscribe & Save on the <a href=\"/products/seva-hair-strengthening-oil\">Hair Strengthening Oil page</a> for 15% off every delivery. A minimum of two orders applies before you can cancel.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2",
+        "f3",
+        "f4",
+        "f5",
+        "f6",
+        "f7",
+        "f8",
+        "f9"
+      ],
+      "settings": {
+        "heading": "Questions, answered",
+        "intro": "",
+        "open_first": false,
+        "anchor": "lp-faq",
+        "bg": "#f5f5f5",
+        "text": "#182e21",
+        "padding_top": 88,
+        "padding_bottom": 88
+      }
+    },
+    "final": {
+      "type": "lp-hero",
+      "blocks": {
+        "h": {
+          "type": "heading",
+          "settings": {
+            "heading": "Begin at the roots.",
+            "tag": "h2",
+            "size": "heading-large"
+          }
+        },
+        "t": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Twenty minutes, once a week. Stronger, healthier-looking hair, and a pause that's entirely yours.</p>"
+          }
+        },
+        "r": {
+          "type": "rating",
+          "settings": {
+            "suffix": "reviews",
+            "link_anchor": "lp-reviews"
+          }
+        },
+        "buy": {
+          "type": "buy",
+          "settings": {
+            "legend": "Choose your ritual",
+            "label_main": "The Oil",
+            "note_main": "Hair Strengthening Oil · 50ml",
+            "badge_main": "Most loved",
+            "label_step": "The Ritual Set",
+            "note_step": "Oil + handcrafted Kansa scalp comb · $5 less than separately",
+            "badge_step": "Complete ritual",
+            "button": "Add to bag"
+          }
+        },
+        "tr1": {
+          "type": "trust",
+          "settings": {
+            "icon": "vegan",
+            "text": "100% natural & vegan"
+          }
+        },
+        "tr2": {
+          "type": "trust",
+          "settings": {
+            "icon": "truck",
+            "text": "Free AU shipping over $150"
+          }
+        },
+        "tr3": {
+          "type": "trust",
+          "settings": {
+            "icon": "lock",
+            "text": "Afterpay available"
+          }
+        }
+      },
+      "block_order": [
+        "h",
+        "t",
+        "r",
+        "buy",
+        "tr1",
+        "tr2",
+        "tr3"
+      ],
+      "settings": {
+        "product_main": "seva-hair-strengthening-oil",
+        "product_step": "ritual-bundle",
+        "default_option": "main",
+        "return_to": "/checkout",
+        "image": "shopify://shop_images/blog-featured-ritual.jpg",
+        "image_position": "right",
+        "layout": "compact",
+        "mobile_ratio": "5/4",
+        "anchor": "lp-buy-final",
+        "show_sticky": false,
+        "sticky_title": "",
+        "sticky_button": "Add to bag",
+        "bg": "#f2edec",
+        "text": "#182e21",
+        "padding_top": 88,
+        "padding_bottom": 96
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "problem",
+    "solution",
+    "benefits",
+    "ingredients",
+    "compare",
+    "reviews",
+    "steps",
+    "signup",
+    "faq",
+    "final"
+  ]
+}

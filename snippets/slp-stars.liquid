@@ -1,0 +1,3 @@
+{%- comment -%} SEVA landing page: star rating. Accepts: rating {Number} {%- endcomment -%}
+{%- assign pct = rating | times: 20 | at_most: 100 -%}
+<span class="slp-stars" aria-hidden="true">★★★★★<span class="slp-stars__fill" style="width: {{ pct }}%;">★★★★★</span></span>

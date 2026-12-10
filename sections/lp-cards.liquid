@@ -1,0 +1,60 @@
+{{ 'seva-lp.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'seva-lp.js' | asset_url }}" defer="defer"></script>
+{%- assign anchor = section.settings.anchor | default: section.id -%}
+<section id="{{ anchor }}" class="slp slp-cards-section" style="--slp-bg: {{ section.settings.bg }}; --slp-text: {{ section.settings.text }}; --slp-pt: {{ section.settings.padding_top }}px; --slp-pb: {{ section.settings.padding_bottom }}px;">
+  <div class="wrapper">
+    {%- if section.settings.heading != blank or section.settings.intro != blank -%}
+      <div class="slp-head">
+        {%- if section.settings.heading != blank -%}<h2 class="heading-large">{{ section.settings.heading }}</h2>{%- endif -%}
+        {%- if section.settings.intro != blank -%}<div class="slp-rte">{{ section.settings.intro }}</div>{%- endif -%}
+      </div>
+    {%- endif -%}
+    <div class="slp-cards slp-cards--{{ section.settings.mobile }} slp-cards--{{ section.settings.style }}" style="--slp-cols: {{ section.settings.columns }}; --slp-card: {{ section.settings.card_color }};">
+      {%- for block in section.blocks -%}
+        <div class="slp-card" {{ block.shopify_attributes }}>
+          {%- if block.settings.image != blank -%}
+            {%- assign c_alt = block.settings.image.alt | default: block.settings.title | escape -%}
+            <div class="slp-card__img slp-media">{{ block.settings.image | image_url: width: 700 | image_tag: loading: 'lazy', widths: '300, 500, 700', sizes: '(min-width: 990px) 25vw, (min-width: 750px) 50vw, 70vw', alt: c_alt }}</div>
+          {%- elsif block.settings.icon != 'none' -%}
+            <div class="slp-card__icon" aria-hidden="true">{%- render 'slp-icon', icon: block.settings.icon -%}</div>
+          {%- endif -%}
+          {%- if block.settings.title != blank -%}<h3>{{ block.settings.title }}</h3>{%- endif -%}
+          {%- if block.settings.text != blank -%}<div class="slp-rte">{{ block.settings.text }}</div>{%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+    {%- if section.settings.foot != blank -%}<div class="slp-cards__foot slp-fine">{{ section.settings.foot }}</div>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "SEVA LP – Cards",
+  "tag": "div",
+  "class": "slp-section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Heading" },
+    { "type": "richtext", "id": "intro", "label": "Intro" },
+    { "type": "select", "id": "columns", "label": "Cards per row (desktop)", "default": "4", "options": [ { "value": "3", "label": "3" }, { "value": "4", "label": "4" } ] },
+    { "type": "select", "id": "mobile", "label": "Mobile layout", "default": "stack", "options": [ { "value": "stack", "label": "Stacked" }, { "value": "scroll", "label": "Swipe" } ] },
+    { "type": "select", "id": "style", "label": "Card style", "default": "filled", "options": [ { "value": "filled", "label": "Filled" }, { "value": "plain", "label": "Plain" } ] },
+    { "type": "color", "id": "card_color", "label": "Card colour", "default": "#f2edec" },
+    { "type": "richtext", "id": "foot", "label": "Footnote" },
+    { "type": "text", "id": "anchor", "label": "Section ID", "info": "Used for links such as #lp-faq" },
+    { "type": "header", "content": "Colours and spacing" },
+    { "type": "color", "id": "bg", "label": "Background", "default": "#f5f5f5" },
+    { "type": "color", "id": "text", "label": "Text", "default": "#182e21" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 140, "step": 4, "unit": "px", "default": 80 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 140, "step": 4, "unit": "px", "default": 80 }
+  ],
+  "blocks": [
+    { "type": "card", "name": "Card", "settings": [
+      { "type": "image_picker", "id": "image", "label": "Image", "info": "Shows instead of the icon" },
+      { "type": "select", "id": "icon", "label": "Icon", "default": "leaf", "options": [ { "value": "none", "label": "None" }, { "value": "leaf", "label": "Leaf" }, { "value": "droplet", "label": "Droplet" }, { "value": "flower", "label": "Flower" }, { "value": "heart", "label": "Heart" }, { "value": "vegan", "label": "Vegan" }, { "value": "award", "label": "Award" }, { "value": "peace", "label": "Peace" }, { "value": "smile", "label": "Smile" }, { "value": "check", "label": "Tick" } ] },
+      { "type": "text", "id": "title", "label": "Title", "default": "Card title" },
+      { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Card text</p>" }
+    ] }
+  ],
+  "presets": [ { "name": "SEVA LP – Cards" } ]
+}
+{% endschema %}

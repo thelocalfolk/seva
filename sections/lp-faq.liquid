@@ -1,0 +1,45 @@
+{{ 'seva-lp.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'seva-lp.js' | asset_url }}" defer="defer"></script>
+{%- assign anchor = section.settings.anchor | default: section.id -%}
+<section id="{{ anchor }}" class="slp slp-faq-section" style="--slp-bg: {{ section.settings.bg }}; --slp-text: {{ section.settings.text }}; --slp-pt: {{ section.settings.padding_top }}px; --slp-pb: {{ section.settings.padding_bottom }}px;">
+  <div class="wrapper">
+    <div class="slp-head">
+      {%- if section.settings.heading != blank -%}<h2 class="heading-large">{{ section.settings.heading }}</h2>{%- endif -%}
+      {%- if section.settings.intro != blank -%}<div class="slp-rte">{{ section.settings.intro }}</div>{%- endif -%}
+    </div>
+    <div class="slp-faq">
+      {%- for block in section.blocks -%}
+        <details {{ block.shopify_attributes }}{% if forloop.first and section.settings.open_first %} open{% endif %}>
+          <summary>{{ block.settings.question }}</summary>
+          <div class="slp-faq__a slp-rte">{{ block.settings.answer }}</div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "SEVA LP – FAQ",
+  "tag": "div",
+  "class": "slp-section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Questions, answered" },
+    { "type": "richtext", "id": "intro", "label": "Intro" },
+    { "type": "checkbox", "id": "open_first", "label": "Open first question", "default": false },
+    { "type": "text", "id": "anchor", "label": "Section ID", "info": "Lets buttons scroll here. Link to it with a hash plus this ID." },
+    { "type": "header", "content": "Colours and spacing" },
+    { "type": "color", "id": "bg", "label": "Background", "default": "#f5f5f5" },
+    { "type": "color", "id": "text", "label": "Text", "default": "#182e21" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 140, "step": 4, "unit": "px", "default": 80 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 140, "step": 4, "unit": "px", "default": 80 }
+  ],
+  "blocks": [
+    { "type": "qa", "name": "Question", "settings": [
+      { "type": "text", "id": "question", "label": "Question", "default": "Question" },
+      { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>Answer</p>" }
+    ] }
+  ],
+  "presets": [ { "name": "SEVA LP – FAQ" } ]
+}
+{% endschema %}

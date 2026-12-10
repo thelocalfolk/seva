@@ -1,0 +1,21 @@
+{%- comment -%}
+  SEVA landing page: one purchase option (radio card).
+  Accepts: product, key, label, note, badge, checked
+{%- endcomment -%}
+{%- liquid
+  assign v = product.selected_or_first_available_variant
+  assign title = label | default: product.title
+-%}
+<label class="slp-opt">
+  <input type="radio" name="id" value="{{ v.id }}" data-key="{{ key }}" data-price="{{ v.price | money }}" data-title="{{ title | escape }}"{% if checked %} checked{% endif %}{% unless v.available %} disabled{% endunless %}>
+  <span class="slp-opt__img">
+    {%- if product.featured_image -%}
+      {{- product.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '', width: 64, height: 64 -}}
+    {%- endif -%}
+  </span>
+  <span class="slp-opt__body">
+    <span class="slp-opt__title">{{ title }}{% if badge != blank %} <span class="slp-badge">{{ badge }}</span>{% endif %}</span>
+    {%- if note != blank -%}<span class="slp-opt__note">{{ note }}</span>{%- endif -%}
+  </span>
+  <span class="slp-opt__price">{% if v.available %}{{ v.price | money }}{% else %}{{ 'products.product.sold_out' | t }}{% endif %}</span>
+</label>

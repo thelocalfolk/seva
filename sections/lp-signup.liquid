@@ -1,0 +1,69 @@
+{{ 'seva-lp.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'seva-lp.js' | asset_url }}" defer="defer"></script>
+{%- assign anchor = section.settings.anchor | default: section.id -%}
+{%- assign form_id = 'slp-signup-' | append: section.id -%}
+<section id="{{ anchor }}" class="slp slp-signup-section" style="--slp-bg: {{ section.settings.bg }}; --slp-text: {{ section.settings.text }}; --slp-pt: {{ section.settings.padding_top }}px; --slp-pb: {{ section.settings.padding_bottom }}px;">
+  <div class="wrapper">
+    <div class="slp-signup">
+      {%- form 'customer', id: form_id -%}
+        {%- if form.posted_successfully? -%}
+          <h2 class="heading-large">{{ section.settings.success_heading }}</h2>
+          <div class="slp-rte">{{ section.settings.success_text }}</div>
+          {%- if section.settings.code != blank -%}
+            <div class="slp-code">
+              <span class="slp-code__value">{{ section.settings.code }}</span>
+              <button type="button" data-slp-copy="{{ section.settings.code | escape }}" data-copied="{{ section.settings.copied_label | escape }}">{{ section.settings.copy_label }}</button>
+            </div>
+          {%- endif -%}
+          {%- if section.settings.shop_label != blank -%}
+            <a class="btn btn--large btn--solid btn--black slp-signup__shop" href="{{ section.settings.shop_link }}"><span>{{ section.settings.shop_label }}</span></a>
+          {%- endif -%}
+        {%- else -%}
+          <h2 class="heading-large">{{ section.settings.heading }}</h2>
+          <div class="slp-rte">{{ section.settings.body }}</div>
+          <input type="hidden" name="contact[tags]" value="{{ section.settings.tags | escape }}">
+          <div class="slp-signup__form">
+            <label class="slp-vh" for="{{ form_id }}-email">{{ section.settings.placeholder }}</label>
+            <input type="email" id="{{ form_id }}-email" name="contact[email]" placeholder="{{ section.settings.placeholder | escape }}" autocomplete="email" autocapitalize="off" spellcheck="false" required{% if form.errors %} aria-invalid="true" aria-describedby="{{ form_id }}-error"{% endif %}>
+            <button type="submit" class="btn btn--large btn--solid btn--black"><span>{{ section.settings.button }}</span></button>
+          </div>
+          {%- if form.errors -%}
+            <p class="slp-signup__error" id="{{ form_id }}-error" role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+          {%- endif -%}
+          {%- if section.settings.fine != blank -%}<div class="slp-fine">{{ section.settings.fine }}</div>{%- endif -%}
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "SEVA LP – Email sign-up",
+  "tag": "div",
+  "class": "slp-section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Take 15% off your first order" },
+    { "type": "richtext", "id": "body", "label": "Text", "default": "<p>Join the list for your welcome code.</p>" },
+    { "type": "text", "id": "placeholder", "label": "Email placeholder", "default": "Email address" },
+    { "type": "text", "id": "button", "label": "Button", "default": "Get my code" },
+    { "type": "text", "id": "tags", "label": "Customer tags", "default": "newsletter", "info": "Keep 'newsletter' so sign-ups get email marketing consent." },
+    { "type": "richtext", "id": "fine", "label": "Small print" },
+    { "type": "header", "content": "After sign-up" },
+    { "type": "text", "id": "success_heading", "label": "Heading", "default": "Welcome to SEVA." },
+    { "type": "richtext", "id": "success_text", "label": "Text", "default": "<p>Here's your code.</p>" },
+    { "type": "text", "id": "code", "label": "Discount code", "info": "Must match an active discount code in Shopify." },
+    { "type": "text", "id": "copy_label", "label": "Copy button", "default": "Copy" },
+    { "type": "text", "id": "copied_label", "label": "Copied message", "default": "Copied" },
+    { "type": "text", "id": "shop_label", "label": "Shop button", "default": "Shop now" },
+    { "type": "text", "id": "shop_link", "label": "Shop button link", "default": "#lp-buy" },
+    { "type": "text", "id": "anchor", "label": "Section ID", "info": "Lets buttons scroll here. Link to it with a hash plus this ID." },
+    { "type": "header", "content": "Colours and spacing" },
+    { "type": "color", "id": "bg", "label": "Background", "default": "#f5f5f5" },
+    { "type": "color", "id": "text", "label": "Text", "default": "#182e21" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 140, "step": 4, "unit": "px", "default": 80 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 140, "step": 4, "unit": "px", "default": 80 }
+  ],
+  "presets": [ { "name": "SEVA LP – Email sign-up" } ]
+}
+{% endschema %}

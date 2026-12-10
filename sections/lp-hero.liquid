@@ -1,0 +1,196 @@
+{{ 'seva-lp.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'seva-lp.js' | asset_url }}" defer="defer"></script>
+{%- liquid
+  assign p1 = section.settings.product_main
+  assign p2 = section.settings.product_step
+  assign anchor = section.settings.anchor | default: section.id
+  assign form_id = 'slp-form-' | append: section.id
+  assign hero_image = section.settings.image
+  if hero_image == blank and p1 != blank
+    assign hero_image = p1.featured_image
+  endif
+  assign selected = 'main'
+  if section.settings.default_option == 'step' and p2 != blank and p2.available
+    assign selected = 'step'
+  endif
+  if p1 == blank or p1.available == false
+    assign selected = 'step'
+  endif
+  assign sel_product = p1
+  if selected == 'step'
+    assign sel_product = p2
+  endif
+  assign img_loading = 'lazy'
+  assign img_priority = 'auto'
+  if section.index <= 2
+    assign img_loading = 'eager'
+    assign img_priority = 'high'
+  endif
+  assign buy_block = section.blocks | where: 'type', 'buy' | first
+  assign hero_alt = hero_image.alt | default: p1.title | escape
+-%}
+<section
+  id="{{ anchor }}"
+  class="slp slp-hero slp-hero--{{ section.settings.layout }}{% if section.index == 1 %} slp-hero--first{% endif %}"
+  style="--slp-bg: {{ section.settings.bg }}; --slp-text: {{ section.settings.text }}; --slp-pt: {{ section.settings.padding_top }}px; --slp-pb: {{ section.settings.padding_bottom }}px; --slp-m-ratio: {{ section.settings.mobile_ratio }};"
+>
+  <div class="wrapper slp-hero__grid{% if section.settings.image_position == 'right' %} slp-hero__grid--flip{% endif %}">
+    <div class="slp-hero__media slp-media">
+      {%- if hero_image != blank -%}
+        {{- hero_image | image_url: width: 1800 | image_tag: loading: img_loading, fetchpriority: img_priority, widths: '480, 750, 1000, 1400, 1800', sizes: '(min-width: 990px) 52vw, 100vw', alt: hero_alt -}}
+      {%- else -%}
+        {{- 'product-1' | placeholder_svg_tag -}}
+      {%- endif -%}
+    </div>
+
+    <div class="slp-hero__content">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign i0 = forloop.index0
+          assign prev_type = ''
+          if i0 > 0
+            assign iprev = i0 | minus: 1
+            assign prev_type = section.blocks[iprev].type
+          endif
+          assign inext = i0 | plus: 1
+          assign next_type = section.blocks[inext].type
+        -%}
+        {%- case block.type -%}
+          {%- when 'heading' -%}
+            {%- if block.settings.tag == 'h1' -%}
+              <h1 class="{{ block.settings.size }}" {{ block.shopify_attributes }}>{{ block.settings.heading }}</h1>
+            {%- else -%}
+              <h2 class="{{ block.settings.size }}" {{ block.shopify_attributes }}>{{ block.settings.heading }}</h2>
+            {%- endif -%}
+          {%- when 'label' -%}
+            <p class="slp-label" {{ block.shopify_attributes }}>{{ block.settings.text }}</p>
+          {%- when 'text' -%}
+            <div class="slp-rte" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+          {%- when 'rating' -%}
+            {%- liquid
+              assign rp = p1
+              assign r_value = rp.metafields.reviews.rating.value.rating | default: 0
+              assign r_count = rp.metafields.reviews.rating_count.value | default: 0
+            -%}
+            {%- if r_count > 0 -%}
+              <a class="slp-rating" href="#{{ block.settings.link_anchor }}" {{ block.shopify_attributes }}>
+                {%- render 'slp-stars', rating: r_value -%}
+                <span>{{ r_value | times: 1.0 | round: 1 }} · {{ r_count }} {{ block.settings.suffix }}</span>
+                <span class="slp-vh">{{ r_value | round: 1 }} out of 5</span>
+              </a>
+            {%- endif -%}
+          {%- when 'buy' -%}
+            <div {{ block.shopify_attributes }}>
+              {%- if p1 != blank -%}
+                <form method="post" action="{{ routes.cart_add_url }}" id="{{ form_id }}" class="slp-buy" data-slp-buy accept-charset="UTF-8">
+                  <input type="hidden" name="form_type" value="product">
+                  <input type="hidden" name="utf8" value="✓">
+                  <input type="hidden" name="quantity" value="1">
+                  <input type="hidden" name="return_to" value="{{ section.settings.return_to }}">
+                  <fieldset class="slp-opts">
+                    <legend class="slp-vh">{{ block.settings.legend }}</legend>
+                    {%- if selected == 'main' -%}{%- assign c1 = true -%}{%- else -%}{%- assign c1 = false -%}{%- endif -%}
+                    {%- render 'slp-option', product: p1, key: 'main', label: block.settings.label_main, note: block.settings.note_main, badge: block.settings.badge_main, checked: c1 -%}
+                    {%- if p2 != blank -%}
+                      {%- if selected == 'step' -%}{%- assign c2 = true -%}{%- else -%}{%- assign c2 = false -%}{%- endif -%}
+                      {%- render 'slp-option', product: p2, key: 'step', label: block.settings.label_step, note: block.settings.note_step, badge: block.settings.badge_step, checked: c2 -%}
+                    {%- endif -%}
+                  </fieldset>
+                  <button type="submit" class="btn btn--large btn--solid btn--black btn--full slp-buy__btn"{% unless p1.available or p2.available %} disabled{% endunless %}>
+                    <span>{{ block.settings.button }}</span><span aria-hidden="true">·</span><span data-slp-price>{{ sel_product.selected_or_first_available_variant.price | money }}</span>
+                  </button>
+                </form>
+              {%- elsif request.design_mode -%}
+                <p class="slp-note">Choose a product in the section settings to show the buy box.</p>
+              {%- endif -%}
+            </div>
+          {%- when 'trust' -%}
+            {%- if prev_type != 'trust' -%}<ul class="slp-trust">{%- endif -%}
+            <li {{ block.shopify_attributes }}>{%- render 'slp-icon', icon: block.settings.icon -%}<span>{{ block.settings.text }}</span></li>
+            {%- if next_type != 'trust' -%}</ul>{%- endif -%}
+          {%- when 'note' -%}
+            <p class="slp-note" {{ block.shopify_attributes }}>{{ block.settings.text }}</p>
+          {%- when 'offer' -%}
+            <a class="slp-offer" href="{{ block.settings.link }}" {{ block.shopify_attributes }}>{%- render 'slp-icon', icon: 'gift' -%}<span>{{ block.settings.text }}</span></a>
+          {%- when 'link' -%}
+            <p {{ block.shopify_attributes }}><a class="slp-link" href="{{ block.settings.link }}">{{ block.settings.text }}</a></p>
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+  </div>
+
+  {%- if section.settings.show_sticky and p1 != blank and buy_block != blank -%}
+    <div class="slp-sticky" data-slp-sticky data-form="{{ form_id }}" aria-hidden="true">
+      <div class="slp-sticky__info">
+        <span class="slp-sticky__title" data-slp-title>{{ section.settings.sticky_title | default: sel_product.title }}</span>
+        <span data-slp-price>{{ sel_product.selected_or_first_available_variant.price | money }}</span>
+      </div>
+      <button type="submit" form="{{ form_id }}" class="btn btn--solid btn--black">{{ section.settings.sticky_button }}</button>
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "SEVA LP – Hero buy box",
+  "tag": "div",
+  "class": "slp-section",
+  "settings": [
+    { "type": "product", "id": "product_main", "label": "Main product" },
+    { "type": "product", "id": "product_step", "label": "Step-up product (optional)" },
+    { "type": "select", "id": "default_option", "label": "Selected by default", "default": "main", "options": [ { "value": "main", "label": "Main product" }, { "value": "step", "label": "Step-up product" } ] },
+    { "type": "select", "id": "return_to", "label": "After adding to bag, go to", "default": "/checkout", "options": [ { "value": "/checkout", "label": "Checkout" }, { "value": "/cart", "label": "Cart" } ] },
+    { "type": "image_picker", "id": "image", "label": "Image", "info": "Leave empty to use the main product's image." },
+    { "type": "select", "id": "image_position", "label": "Image position (desktop)", "default": "left", "options": [ { "value": "left", "label": "Left" }, { "value": "right", "label": "Right" } ] },
+    { "type": "select", "id": "layout", "label": "Image shape", "default": "tall", "options": [ { "value": "tall", "label": "Portrait" }, { "value": "compact", "label": "Square" } ] },
+    { "type": "select", "id": "mobile_ratio", "label": "Image shape (mobile)", "default": "5/4", "options": [ { "value": "5/4", "label": "Landscape" }, { "value": "1/1", "label": "Square" }, { "value": "4/5", "label": "Portrait" } ] },
+    { "type": "text", "id": "anchor", "label": "Section ID", "info": "Used for links such as #lp-buy" },
+    { "type": "header", "content": "Mobile sticky bar" },
+    { "type": "checkbox", "id": "show_sticky", "label": "Show sticky add-to-bag bar on mobile", "default": false },
+    { "type": "text", "id": "sticky_title", "label": "Sticky bar title" },
+    { "type": "text", "id": "sticky_button", "label": "Sticky bar button", "default": "Add to bag" },
+    { "type": "header", "content": "Colours and spacing" },
+    { "type": "color", "id": "bg", "label": "Background", "default": "#f5f5f5" },
+    { "type": "color", "id": "text", "label": "Text", "default": "#182e21" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 140, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 140, "step": 4, "unit": "px", "default": 64 }
+  ],
+  "blocks": [
+    { "type": "heading", "name": "Heading", "settings": [
+      { "type": "textarea", "id": "heading", "label": "Heading", "default": "Heading" },
+      { "type": "select", "id": "tag", "label": "Tag", "default": "h2", "options": [ { "value": "h1", "label": "H1 (use once per page)" }, { "value": "h2", "label": "H2" } ] },
+      { "type": "select", "id": "size", "label": "Size", "default": "heading-large", "options": [ { "value": "heading-x-large", "label": "Extra large" }, { "value": "heading-large", "label": "Large" }, { "value": "heading-medium", "label": "Medium" } ] }
+    ] },
+    { "type": "label", "name": "Small label", "settings": [ { "type": "text", "id": "text", "label": "Text", "default": "Product name" } ] },
+    { "type": "text", "name": "Text", "settings": [ { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Tell visitors what the product is and why it matters.</p>" } ] },
+    { "type": "rating", "name": "Star rating", "limit": 1, "settings": [
+      { "type": "text", "id": "suffix", "label": "Text after count", "default": "reviews" },
+      { "type": "text", "id": "link_anchor", "label": "Links to section ID", "default": "lp-reviews" }
+    ] },
+    { "type": "buy", "name": "Buy box", "limit": 1, "settings": [
+      { "type": "text", "id": "legend", "label": "Accessible label", "default": "Choose your option" },
+      { "type": "text", "id": "label_main", "label": "Main option title" },
+      { "type": "text", "id": "note_main", "label": "Main option note" },
+      { "type": "text", "id": "badge_main", "label": "Main option badge" },
+      { "type": "text", "id": "label_step", "label": "Step-up option title" },
+      { "type": "text", "id": "note_step", "label": "Step-up option note" },
+      { "type": "text", "id": "badge_step", "label": "Step-up option badge" },
+      { "type": "text", "id": "button", "label": "Button", "default": "Add to bag" }
+    ] },
+    { "type": "trust", "name": "Trust point", "settings": [
+      { "type": "select", "id": "icon", "label": "Icon", "default": "check", "options": [ { "value": "check", "label": "Tick" }, { "value": "leaf", "label": "Leaf" }, { "value": "vegan", "label": "Vegan" }, { "value": "truck", "label": "Truck" }, { "value": "lock", "label": "Lock" }, { "value": "gift", "label": "Gift" }, { "value": "globe", "label": "Globe" }, { "value": "heart", "label": "Heart" } ] },
+      { "type": "text", "id": "text", "label": "Text", "default": "Trust point" }
+    ] },
+    { "type": "note", "name": "Small note", "settings": [ { "type": "text", "id": "text", "label": "Text", "default": "Small print" } ] },
+    { "type": "offer", "name": "Offer link", "settings": [
+      { "type": "text", "id": "text", "label": "Text", "default": "New here? Take 15% off your first order" },
+      { "type": "text", "id": "link", "label": "Link", "default": "#lp-signup", "info": "A URL, or #section-id to scroll" }
+    ] },
+    { "type": "link", "name": "Text link", "settings": [
+      { "type": "text", "id": "text", "label": "Text", "default": "Learn more" },
+      { "type": "text", "id": "link", "label": "Link", "default": "#" }
+    ] }
+  ],
+  "presets": [ { "name": "SEVA LP – Hero buy box" } ]
+}
+{% endschema %}
