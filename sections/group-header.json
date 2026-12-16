@@ -17,9 +17,9 @@
         "text_TygkTY": {
           "type": "text",
           "settings": {
-            "text": "<p>ORDER BY 18 DECEMBER FOR FREE EXPRESS SHIPPING&nbsp;</p>",
+            "text": "<p>Order by 18 December for <strong>free express shipping</strong>.<strong> </strong>No code required.&nbsp;</p>",
             "target_url_enabled": false,
-            "target_url": "",
+            "target_url": "shopify://products/ritual-bundle",
             "target_referrer_enabled": false,
             "target_referrer": "",
             "target_device_enabled": false,
@@ -28,6 +28,7 @@
         },
         "text_UpPGt3": {
           "type": "text",
+          "disabled": true,
           "settings": {
             "text": "<p>Free Shipping Over $130</p>",
             "target_url_enabled": false,

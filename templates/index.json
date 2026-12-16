@@ -16,7 +16,7 @@
           "type": "_slide-image",
           "settings": {
             "image": "shopify://shop_images/hero-desktop-v2.png",
-            "link": "",
+            "link": "shopify://collections/ritual-products",
             "flex_align_desktop": "align--bottom-left-desktop",
             "mobile_image": "shopify://shop_images/d7a1051fd8a209ef0727e43dfe6bf607565f742d.jpg",
             "flex_align_mobile": "align--bottom-left-mobile",
@@ -28,9 +28,21 @@
           "blocks": {
             "heading": {
               "type": "heading",
+              "disabled": true,
               "settings": {
                 "text": "BEAUTY YOU CAN FEEL IN YOUR BODY.",
                 "heading_font_size": "heading-x-large",
+                "heading_tag": "automatic",
+                "padding_bottom": 8
+              },
+              "blocks": {}
+            },
+            "heading_Y4qb6E": {
+              "type": "heading",
+              "name": "FREE SHIPPING",
+              "settings": {
+                "text": "A GIFT SHE'LL FEEL, NOT JUST OPEN.",
+                "heading_font_size": "heading-large",
                 "heading_tag": "automatic",
                 "padding_bottom": 8
               },
@@ -49,8 +61,19 @@
             },
             "text": {
               "type": "text",
+              "disabled": true,
               "settings": {
                 "text": "The art of nervous system regulation, woven into your beauty routine.",
+                "text_font_size": "body-medium",
+                "padding_bottom": 8
+              },
+              "blocks": {}
+            },
+            "text_zV3V4B": {
+              "type": "text",
+              "name": "FREE SHIPPING ",
+              "settings": {
+                "text": "The SEVA Ritual, sent express and free until midnight Friday 18 December.",
                 "text_font_size": "body-medium",
                 "padding_bottom": 8
               },
@@ -60,7 +83,7 @@
               "type": "_group-buttons",
               "name": "Side by side buttons",
               "settings": {
-                "button_text": "Shop",
+                "button_text": "Shop the ritual",
                 "button_url": "/collections/all",
                 "button_type": "btn--white",
                 "button_size": "",
@@ -79,8 +102,10 @@
           },
           "block_order": [
             "heading",
+            "heading_Y4qb6E",
             "heading_t8rCyE",
             "text",
+            "text_zV3V4B",
             "hero_buttons"
           ]
         }
