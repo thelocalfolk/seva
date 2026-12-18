@@ -14,21 +14,8 @@
     "announcement": {
       "type": "announcement",
       "blocks": {
-        "text_TygkTY": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Order by 18 December for <strong>free express shipping</strong>.<strong> </strong>No code required.&nbsp;</p>",
-            "target_url_enabled": false,
-            "target_url": "shopify://products/ritual-bundle",
-            "target_referrer_enabled": false,
-            "target_referrer": "",
-            "target_device_enabled": false,
-            "target_device": "mobile"
-          }
-        },
         "text_UpPGt3": {
           "type": "text",
-          "disabled": true,
           "settings": {
             "text": "<p>Free Shipping Over $130</p>",
             "target_url_enabled": false,
@@ -51,19 +38,6 @@
             "target_device": "mobile"
           }
         },
-        "text_6xa4gF": {
-          "type": "text",
-          "disabled": true,
-          "settings": {
-            "text": "<p>30% off sitewide. Ends Monday</p>",
-            "target_url_enabled": false,
-            "target_url": "shopify://products/ritual-bundle",
-            "target_referrer_enabled": false,
-            "target_referrer": "",
-            "target_device_enabled": false,
-            "target_device": "mobile"
-          }
-        },
         "text_WGqpQA": {
           "type": "text",
           "disabled": true,
@@ -79,10 +53,8 @@
         }
       },
       "block_order": [
-        "text_TygkTY",
         "text_UpPGt3",
         "text_ACFPy8",
-        "text_6xa4gF",
         "text_WGqpQA"
       ],
       "settings": {
