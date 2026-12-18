@@ -28,7 +28,6 @@
           "blocks": {
             "heading": {
               "type": "heading",
-              "disabled": true,
               "settings": {
                 "text": "BEAUTY YOU CAN FEEL IN YOUR BODY.",
                 "heading_font_size": "heading-x-large",
@@ -40,6 +39,7 @@
             "heading_Y4qb6E": {
               "type": "heading",
               "name": "FREE SHIPPING",
+              "disabled": true,
               "settings": {
                 "text": "A GIFT SHE'LL FEEL, NOT JUST OPEN.",
                 "heading_font_size": "heading-large",
@@ -61,7 +61,6 @@
             },
             "text": {
               "type": "text",
-              "disabled": true,
               "settings": {
                 "text": "The art of nervous system regulation, woven into your beauty routine.",
                 "text_font_size": "body-medium",
@@ -72,6 +71,7 @@
             "text_zV3V4B": {
               "type": "text",
               "name": "FREE SHIPPING ",
+              "disabled": true,
               "settings": {
                 "text": "The SEVA Ritual, sent express and free until midnight Friday 18 December.",
                 "text_font_size": "body-medium",
